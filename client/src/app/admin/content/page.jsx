@@ -3373,14 +3373,11 @@ export default function AdminContentPage() {
                       {countriesList
                         .slice()
                         .sort((a, b) => (a.name || '').localeCompare(b.name || ''))
-                        .map((c) => {
-                          const flag = c.flag || getFlagEmoji(c.code);
-                          return (
-                            <option key={c._id} value={c._id}>
-                              {flag ? `${flag} ` : ''}{c.name || c.shortName}
-                            </option>
-                          );
-                        })}
+                        .map((c) => (
+                          <option key={c._id} value={c._id}>
+                            {c.name || c.shortName}{c.code ? ` (${c.code.toUpperCase()})` : ''}
+                          </option>
+                        ))}
                     </select>
                   </div>
 
