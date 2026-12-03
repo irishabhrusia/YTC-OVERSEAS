@@ -19,6 +19,7 @@ import {
   Building2,
   Compass,
   Video,
+  ExternalLink,
 } from 'lucide-react';
 import navLinks, { CONTACT_ROUTE } from '../navLinks';
 import { fetchCountries } from '../../lib/api';
@@ -397,6 +398,25 @@ function HeaderContent() {
                 );
               }
 
+              if (item.external) {
+                const hasUrl = Boolean(item.href);
+                return (
+                  <a
+                    key={item.id}
+                    href={hasUrl ? item.href : '#'}
+                    target={hasUrl ? '_blank' : undefined}
+                    rel={hasUrl ? 'noopener noreferrer' : undefined}
+                    onClick={(e) => {
+                      if (!hasUrl) e.preventDefault();
+                    }}
+                    className="inline-flex items-center gap-1 text-[15px] font-semibold text-slate-800 hover:text-blue-600 transition-colors relative py-1 whitespace-nowrap"
+                  >
+                    <span>{item.label}</span>
+                    <ExternalLink className="w-3.5 h-3.5 text-slate-400" />
+                  </a>
+                );
+              }
+
               return (
                 <Link
                   key={item.id}
@@ -508,6 +528,26 @@ function HeaderContent() {
                     closeMenu={closeMobileMenu}
                     countries={liveCountries}
                   />
+                );
+              }
+
+              if (item.external) {
+                const hasUrl = Boolean(item.href);
+                return (
+                  <a
+                    key={item.id}
+                    href={hasUrl ? item.href : '#'}
+                    target={hasUrl ? '_blank' : undefined}
+                    rel={hasUrl ? 'noopener noreferrer' : undefined}
+                    onClick={(e) => {
+                      if (!hasUrl) e.preventDefault();
+                      closeMobileMenu();
+                    }}
+                    className="flex items-center justify-between px-3 py-2.5 rounded-lg text-base font-semibold text-slate-700 hover:bg-slate-50"
+                  >
+                    <span>{item.label}</span>
+                    <ExternalLink className="w-4 h-4 text-slate-400" />
+                  </a>
                 );
               }
 

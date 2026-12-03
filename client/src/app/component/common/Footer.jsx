@@ -18,9 +18,11 @@ import {
   FileCheck,
   Users,
   Loader2,
-  AlertCircle
+  AlertCircle,
+  ExternalLink
 } from 'lucide-react';
 import { subscribeNewsletter, fetchFooterSettings } from '../../lib/api';
+import { YTC_TRAVEL_URL } from '../navLinks';
 
 const RECOGNITION_ICON_MAP = {
   ShieldCheck: { icon: ShieldCheck, color: 'text-cyan-400' },
@@ -310,6 +312,20 @@ export default function Footer() {
                     <Video className="w-3.5 h-3.5 text-blue-400" />
                     <span>Book Online Counselling</span>
                   </Link>
+                </li>
+                <li>
+                  <a
+                    href={YTC_TRAVEL_URL || '#'}
+                    target={YTC_TRAVEL_URL ? '_blank' : undefined}
+                    rel={YTC_TRAVEL_URL ? 'noopener noreferrer' : undefined}
+                    onClick={(e) => {
+                      if (!YTC_TRAVEL_URL) e.preventDefault();
+                    }}
+                    className="hover:text-blue-400 transition-colors flex items-center gap-1.5 font-semibold text-slate-300"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5 text-blue-400" />
+                    <span>YTC Travel</span>
+                  </a>
                 </li>
               </ul>
             </div>

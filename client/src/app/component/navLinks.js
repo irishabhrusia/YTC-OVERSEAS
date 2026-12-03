@@ -7,6 +7,8 @@
 
 export const STUDY_ROUTE = '/study-abroad';
 export const CONTACT_ROUTE = '/contact';
+// Add the YTC Travel website URL here when ready (e.g. 'https://ytctravel.com')
+export const YTC_TRAVEL_URL = '';
 
 // ─────────────────────────────────────────────────────────────────
 // Study Destinations — countries with flags & taglines
@@ -179,6 +181,13 @@ const navLinks = [
     label: 'Contact Us',
     href: '/contact',
     type: 'link',
+  },
+  {
+    id: 'ytc-travel',
+    label: 'YTC Travel',
+    href: YTC_TRAVEL_URL,
+    type: 'link',
+    external: true,
   },
 ];
 
